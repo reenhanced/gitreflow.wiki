@@ -1,4 +1,3 @@
-# Oh My ZSH Aliases
 If you are an OH MY ZSH user, you can use following aliases to speed things up. Put these in your `.zshrc` file or your alias file as per your workflow.
 
 ```bash
