@@ -8,7 +8,7 @@ This allows you to re-configure your git-reflow workflow to:
 * Use BitBucket instead of GitHub
 * Set the minimum number of required approvals
   * Example, change to 3: `git config --replace-all "constants.minimumApprovals" "3"`
-* Set a custom a custom regular expression for marking matching comments as `approved` (we use `/(?i-mx:lgtm|looks good to me|:\+1:|:thumbsup:|:shipit:)/`
+* Set a custom a custom regular expression for marking matching comments as **approved** (we use `/(?i-mx:lgtm|looks good to me|:\+1:|:thumbsup:|:shipit:)/`
   * Example, change to only match "Approved": `git config --replace-all "constants.approvalRegex" "/(?i-mx:approved)/"`
 
 See the [Full List of Configuration Options](https://github.com/reenhanced/gitreflow/wiki/Full-List-of-Configuration-Options).
