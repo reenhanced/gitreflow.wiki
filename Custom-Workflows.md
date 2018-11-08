@@ -15,12 +15,12 @@ use "FlatMergeWorkflow"
 
 # Do something before the `start` command
 before :start do
-  GitReflow.say "Booya! Started this bad girl."
+  say "Booya! Started this bad girl."
 end
 
 # Do something after the `deliver` command
 after :deliver do
-  GitReflow.run "say 'Well done!'"
+  run "say 'Well done!'"
 end
 
 # Override the `start` command to auto-name feature branches
@@ -28,10 +28,10 @@ command :start, arguments: { feature_branch: nil }, flags: { base: 'dev' }, swit
   base_branch    = params[:base]
   feature_branch = params[:feature_branch] || "feature-#{Time.now.strftime("%Y-%m-%d")}"
 
-  GitReflow.run_command_with_label "git checkout #{base_branch}"
-  GitReflow.run_command_with_label "git pull origin #{base_branch}"
-  GitReflow.run_command_with_label "git push origin #{base_branch}:refs/heads/#{feature_branch}"
-  GitReflow.run_command_with_label "git checkout --track -b #{feature_branch} origin/#{feature_branch}"
+  run_command_with_label "git checkout #{base_branch}"
+  run_command_with_label "git pull origin #{base_branch}"
+  run_command_with_label "git push origin #{base_branch}:refs/heads/#{feature_branch}"
+  run_command_with_label "git checkout --track -b #{feature_branch} origin/#{feature_branch}"
 end
 
 # Create a new command
@@ -45,19 +45,19 @@ The block that you pass to each of the git-reflow reserved commands (`use`, `bef
 ## Available Workflow Helpers
 
 [Command-line helpers](https://github.com/reenhanced/gitreflow/blob/master/lib/git_reflow/sandbox.rb):
-* `GitReflow.run`, or `GitReflow.run_command_with_label` – Easily run commands
-* `GitReflow.say` – output something to the STDOUT with special formatting
+* `run`, or `GitReflow.run_command_with_label` – Easily run commands
+* `say` – output something to the STDOUT with special formatting
 [Git-related helpers](https://github.com/reenhanced/gitreflow/blob/master/lib/git_reflow/git_helpers.rb):
-* `GitReflow.git_root_dir` – The root directory of your git repository
-* `GitReflow.remote_user` – The username the repository belongs to (e.g. `reenhanced` for this repo)
-* `GitReflow.remote_repo_name` – The name of the repository (e.g. `gitreflow` for this repo)
-* `GitReflow.current_branch` – The currently checked out branch
-* `GitReflow.update_current_branch` – Pulls in the latest changes from remote for the current branch
-* `GitReflow.push_current_branch` – Pushes the current branch to remote
-* `GitReflow.fetch_destination(branch_name)` – Fetches `branch_name` from remote
-* `GitReflow.update_destination(branch_name)` – Checks out `branch_name`, pulls in latest changes from remote, then re-checks-out the branch you were on
-* `GitReflow.update_feature_branch` – Pulls in any changes from remote for the current branch, then merges in any changes from remote/base_branch
-* `GitReflow.append_to_squashed_commit_message(message)` – Append `message` to the squashed commit message
+* `git_root_dir` – The root directory of your git repository
+* `remote_user` – The username the repository belongs to (e.g. `reenhanced` for this repo)
+* `remote_repo_name` – The name of the repository (e.g. `gitreflow` for this repo)
+* `current_branch` – The currently checked out branch
+* `update_current_branch` – Pulls in the latest changes from remote for the current branch
+* `push_current_branch` – Pushes the current branch to remote
+* `fetch_destination(branch_name)` – Fetches `branch_name` from remote
+* `update_destination(branch_name)` – Checks out `branch_name`, pulls in latest changes from remote, then re-checks-out the branch you were on
+* `update_feature_branch` – Pulls in any changes from remote for the current branch, then merges in any changes from remote/base_branch
+* `append_to_squashed_commit_message(message)` – Append `message` to the squashed commit message
 * https://github.com/reenhanced/gitreflow/blob/master/lib/git_reflow/git_helpers.rb
 
 Also of note, `GitReflow.git_server.connection` will give you access to the api for your git server.  In the case of GitHub, it is the equivalent of [`GitHub.new`](https://github.com/piotrmurach/github#11-api-navigation)
