@@ -18,8 +18,8 @@ alias grfr="git reflow review"
 alias grfd="git reflow deliver"
 
 # Usage: grfrefresh
-alias grfd="git reflow refresh"
+alias grfrefresh="git reflow refresh"
 
 # Usage: grfst
-alias grfd="git reflow status"
+alias grfst="git reflow status"
 ```
